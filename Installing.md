@@ -4,13 +4,13 @@ You can install hostapd-mana by either downloading the source and compiling it o
 
 ### Bleeding Edge Auto Builds
 
-Every time a new new commit is made to the source on GitHub, the code is automatically build into 64bit ELF Ubuntu binaries. You can download them from [hostapd-mana AWS CodeBuild](https://s3.amazonaws.com/sensepost-hostapd-mana/binaries/hostapd-mana-ELF-x86-64.zip)
+Every time a new new commit is made to the source on GitHub, the code is automatically built into x86 64bit ELF Ubuntu binaries. You can download them from [hostapd-mana AWS CodeBuild](https://s3.amazonaws.com/sensepost-hostapd-mana/binaries/hostapd-mana-ELF-x86-64.zip)
 
 These binaries, while the most up to date, are the most likely to have bugs.
 
 ### GitHub Releases
 
-Each release on GitHub is accompanies by a set of binaries. You can grab those from [hostapd-mana releases](https://github.com/sensepost/hostapd-mana/releases)
+Each release on GitHub is accompanied by a set of binaries. You can grab those from [hostapd-mana releases](https://github.com/sensepost/hostapd-mana/releases)
 
 These binaries are updated less often, but have fewer bugs.
 
@@ -32,7 +32,7 @@ Compiling hostapd-mana has the exact same prerequisites as compiling the [normal
 
 * Grab the source
 * Install the build toolchain, ssl (libssl) and netlink (libnl) dependencies
-* Run make with your favourite C compiler (the [Travis-CI builds](https://travis-ci.org/sensepost/hostapd-mana) use gcc and clang)
+* Run make with your favourite C compiler (the [Travis-CI builds](https://travis-ci.org/sensepost/hostapd-mana) use gcc and clang so you'll know they work)
 * Grab the fresh hostapd and hostapd_cli binaries
 
 By default, hostapd-mana has been configured to use the newer netlink libraries (libnl), rather than the older ones, and so the instructions below assume this. You can change this in the [hostapd/.config](https://github.com/sensepost/hostapd-mana/blob/master/hostapd/.config#L37) file.
