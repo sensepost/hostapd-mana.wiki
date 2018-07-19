@@ -1,0 +1,7 @@
+Running hostapd-mana requires three things:
+
+* A https://github.com/sensepost/hostapd-mana/blob/master/hostapd/hostapd.conf[hostapd configuration]
+* A network configuration
+* MitM tools
+
+Several examples of these are included in the https://github.com/sensepost/mana[mana toolkit]. 
