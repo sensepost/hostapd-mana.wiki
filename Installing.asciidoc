@@ -1,23 +1,26 @@
+= Installing hostapd-mana
+:toc: preamble
+
 You can install hostapd-mana by either downloading the source and compiling it or by grabbing a pre-compiled binary.
 
-## Binaries
+== Binaries
 
-### Bleeding Edge Auto Builds
+=== Bleeding Edge Auto Builds
 
-Every time a new new commit is made to the source on GitHub, the code is automatically built into x86 64bit ELF Ubuntu binaries. You can download them from [hostapd-mana AWS CodeBuild](https://s3.amazonaws.com/sensepost-hostapd-mana/binaries/hostapd-mana-ELF-x86-64.zip)
+Every time a new new commit is made to the source on GitHub, the code is automatically built into x86 64bit ELF Ubuntu binaries. You can download them from https://s3.amazonaws.com/sensepost-hostapd-mana/binaries/hostapd-mana-ELF-x86-64.zip[hostapd-mana AWS CodeBuild]
 
 These binaries, while the most up to date, are the most likely to have bugs.
 
-### GitHub Releases
+=== GitHub Releases
 
-Each release on GitHub is accompanied by a set of binaries. You can grab those from [hostapd-mana releases](https://github.com/sensepost/hostapd-mana/releases)
+Each release on GitHub is accompanied by a set of binaries. You can grab those from https://github.com/sensepost/hostapd-mana/releases[hostapd-mana releases]
 
 These binaries are updated less often, but have fewer bugs.
 
-### Distribution Packages
+=== Distribution Packages
 
 hostapd-mana is currently distributed in Kali Linux via the mana-toolkit package. The command:
-``` apt-get mana-toolkit ```
+`apt-get mana-toolkit`
 Will grab it for you. Kali insisted on putting things in weird places, so the resulting two hostapd-mana binaries will be in:
 ```
 /usr/lib/mana-toolkit/hostapd
@@ -26,18 +29,18 @@ Will grab it for you. Kali insisted on putting things in weird places, so the re
 
 Historically, these binaries are updated very infrequently, and I usually don't recommend them.
 
-## Compiling from Source
+== Compiling from Source
 
-Compiling hostapd-mana has the exact same prerequisites as compiling the [normal hostapd](https://w1.fi/hostapd/) source and consists of the following high level steps:
+Compiling hostapd-mana has the exact same prerequisites as compiling the ttps://w1.fi/hostapd/[normal hostapd] source and consists of the following high level steps:
 
 * Grab the source
 * Install the build toolchain, ssl (libssl) and netlink (libnl) dependencies
-* Run make with your favourite C compiler (the [Travis-CI builds](https://travis-ci.org/sensepost/hostapd-mana) use gcc and clang so you'll know they work)
+* Run make with your favourite C compiler (the https://travis-ci.org/sensepost/hostapd-mana[Travis-CI builds] use gcc and clang so you'll know they work)
 * Grab the fresh hostapd and hostapd_cli binaries
 
-By default, hostapd-mana has been configured to use the newer netlink libraries (libnl), rather than the older ones, and so the instructions below assume this. You can change this in the [hostapd/.config](https://github.com/sensepost/hostapd-mana/blob/master/hostapd/.config#L37) file.
+By default, hostapd-mana has been configured to use the newer netlink libraries (libnl), rather than the older ones, and so the instructions below assume this. You can change this in the https://github.com/sensepost/hostapd-mana/blob/master/hostapd/.config#L37[hostapd/.config] file.
 
-### Ubuntu
+=== Ubuntu
 
 ```
 apt-get --yes install build-essential git libnl-genl-3-dev libssl-dev 
@@ -46,7 +49,7 @@ cd hostapd-mana
 make -C hostapd
 ```
 
-### Kali
+=== Kali
 
 The only difference between Kali and Ubuntu is the ```pkg-config``` package.
 ```
@@ -56,7 +59,7 @@ cd hostapd-mana
 make -C hostapd
 ```
 
-### Alpine
+=== Alpine
 
 ```
 apk add build-base openssl-dev libnl3-dev linux-headers git
@@ -65,13 +68,13 @@ cd hostapd-mana
 make -C hostapd
 ```
 
-## Automated Builds
+== Automated Builds
 
 There are several automated build methods that can be used.
 
-### Docker
+=== Docker
 
-These can be used as part of a [multi-stage build](https://docs.docker.com/develop/develop-images/multistage-build/) by using a commands such as the following later in the Dockerfile:
+These can be used as part of a https://docs.docker.com/develop/develop-images/multistage-build/[multi-stage build] by using a commands such as the following later in the Dockerfile:
 ```
 COPY --from=builder /hostapd-mana/hostapd-mana/hostapd/hostapd /usr/local/bin/
 COPY --from=builder /hostapd-mana/hostapd-mana/hostapd/hostapd_cli /usr/local/bin/
@@ -109,9 +112,9 @@ RUN git clone --depth=1 https://github.com/sensepost/hostapd-mana
 RUN make -j7 -C hostapd-mana/hostapd
 ```
 
-### Travis-CI
+=== Travis-CI
 
-hostapd-mana's [```.travis.yml```](https://github.com/sensepost/hostapd-mana/blob/master/.travis.yml) file has:
+hostapd-mana's https://github.com/sensepost/hostapd-mana/blob/master/.travis.yml[`.travis.yml`] file has:
 ```
 language: c
 compiler:
@@ -125,9 +128,9 @@ addons:
     - libssl-dev
 ```
 
-### AWS CodeBuild
+=== AWS CodeBuild
 
-hostapd-mana's [```buildspec.yml```](https://github.com/sensepost/hostapd-mana/blob/master/buildspec.yml) file has:
+hostapd-mana's https://github.com/sensepost/hostapd-mana/blob/master/buildspec.yml[`buildspec.yml`] file has:
 ```
 version: 0.2
 # Ubuntu for AWS CodeBuild
