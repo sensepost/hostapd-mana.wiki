@@ -1,0 +1,18 @@
+= Writings & Publications
+
+## Talks
+
+* Defcon 22 https://www.youtube.com/watch?v=i2-jReLBSVk[video], https://www.slideshare.net/sensepost/improvement-in-rogue-access-points-sensepost-defcon-22[slides]
+
+## Blog Posts
+
+* https://sensepost.com/blog/2015/improvements-in-rogue-ap-attacks-mana-1%2F2/[Improvements in Rogue AP attacks – MANA]
+* https://sensepost.com/blog/2016/too-easy-adding-root-cas-to-ios-devices/[Too Easy – Adding Root CA’s to iOS Devices]
+* https://sensepost.com/blog/2016/handling-randomised-mac-addresses-in-mana/[Handling Randomised MAC Addresses in MANA]
+* https://sensepost.com/blog/2016/snoopy-with-mana/[Snoopy with Mana]
+
+## Prior Work
+
+* https://sensepost.com/blog/2012/snoopy-a-distributed-tracking-and-profiling-framework/[Snoopy: A distributed tracking and profiling framework]
+* https://sensepost.com/blog/2014/release-the-hounds-snoopy-2.0/[Release the hounds! Snoopy 2.0]
+* https://sensepost.com/blog/2013/rogue-access-points-a-how-to/[Rogue Access Points, a how-to]
