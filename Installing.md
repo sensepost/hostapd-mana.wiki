@@ -71,7 +71,15 @@ There are several automated build methods that can be used.
 
 ### Docker
 
-Alpine
+These can be used as part of a [multi-stage build](https://docs.docker.com/develop/develop-images/multistage-build/) by using a commands such as the following later in the Dockerfile:
+```
+COPY --from=builder /hostapd-mana/hostapd-mana/hostapd/hostapd /usr/local/bin/
+COPY --from=builder /hostapd-mana/hostapd-mana/hostapd/hostapd_cli /usr/local/bin/
+```
+
+Alternatively, you can copy them to a host volume.
+
+**Alpine**
 ```
 FROM alpine:latest as builder
 RUN apk update && apk add \
@@ -86,7 +94,7 @@ RUN git clone --depth=1 https://github.com/sensepost/hostapd-mana
 RUN make -j7 -C hostapd-mana/hostapd
 ```
 
-Kali Linux
+**Kali Linux**
 ```
 FROM kalilinux/kali-linux-docker as builder
 RUN apt-get update && apt-get install -y \
