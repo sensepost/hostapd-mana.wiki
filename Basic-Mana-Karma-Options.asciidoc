@@ -4,7 +4,7 @@ By default, hostapd-mana will act like vanilla hostapd as much as possible. Here
 
 == KARMA / MANA
 
-Simple adding the following line to your hostapd.conf will enable mana's default, per-device mode:
+Simple adding the following line to your hostapd.conf will enable mana's per-device mode where each network is rebroadcast only to the device probing for it:
 ```
 enable_mana=1
 ```
@@ -14,7 +14,7 @@ If you would like to enable loud mode, where all networks are advertised to all 
 mana_loud=1
 ```
 
-Thus, a simple config with mana enabled in loud mode could look like:
+Thus, a https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf[simple config] with mana enabled in loud mode could look like:
 ```
 interface=wlan0
 ssid=hostapd-mana wifi
