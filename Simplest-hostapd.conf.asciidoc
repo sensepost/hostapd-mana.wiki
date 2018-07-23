@@ -4,8 +4,6 @@ interface=wlan0
 ssid=hostapd-mana wifi
 channel=6
 hw_mode=g
-ctrl_interface=/var/run/hostapd
-ctrl_interface_group=0
 ```
 
 This will:
