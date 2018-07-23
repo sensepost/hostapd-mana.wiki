@@ -1,7 +1,4 @@
-= Simplest hostapd.conf
-:toc: preamble
-
-To run hostapd, you need a config file. Here's an example of one of the simplest config files:
+To run hostapd, you need a config file. Here's an example of a very simple config file:
 ```
 interface=wlan0
 ssid=hostapd-mana wifi
