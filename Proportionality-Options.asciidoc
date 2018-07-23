@@ -1,0 +1,16 @@
+By default, mana will try to Hack The Planet^tm^, that is to say, it will indiscriminately target every device and rebroadcast every probed for network. If you enable https://github.com/sensepost/hostapd-mana/wiki/Basic-Mana-Karma-Options#karma--mana[loud] mode, even more so.
+
+You can limit this.
+
+== SSID Whitelisting
+
+You can white list only specific SSIDs to be rebroadcast and ignore any others. This is done by adding the following option to your https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf[hostapd.conf]:
+```
+mana_ssid_filter_file=hostapd.ssid_filter
+```
+Where `hostapd.ssid_filter` is a file containing a list of SSIDs, one per line e.g.:
+```
+FBI Surveillance Van
+Home
+```
+Practically, it's usually a good idea to first run without the whitelist, but with https://github.com/sensepost/hostapd-mana/wiki/Basic-Mana-Karma-Options#logging-device-activity[SSID logging] on, so you can get a feel for what's out there and prep a whitelist. You could also check https://wigle.net[WiGLE] for potential target networks beforehand.
