@@ -1,3 +1,6 @@
+= Proportionality
+:toc:
+
 By default, mana will try to Hack The Planet^tm^, that is to say, it will indiscriminately target every device and rebroadcast every probed for network. If you enable https://github.com/sensepost/hostapd-mana/wiki/Basic-Mana-Karma-Options#karma--mana[loud] mode, even more so.
 
 You can limit this.
