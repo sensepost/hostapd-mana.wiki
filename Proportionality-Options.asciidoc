@@ -41,7 +41,7 @@ mana_macacl=1
 ```
 
 In addition, I extended the hostapd.accept and deny files, to allow for bitmasks against the MAC address. An idea I originally saw in airodump-ng.
-Here's an example of such an entry:
+Here's an example of such an entry from the https://github.com/sensepost/hostapd-mana/blob/master/hostapd/hostapd.accept[sample hostapd.accept]:
 ```
 00:11:22:33:44:55   ff:ff:ff:00:00:00
 ```
