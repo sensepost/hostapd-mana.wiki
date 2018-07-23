@@ -1,0 +1,18 @@
+# hostapd-mana Overview
+
+hostapd-mana is a featureful rogue wifi access point tool. It can be used for a myriad of purposes from tracking and deanonymising devices (aka Snoopy), gathering corporate credentials from devices attempting EAP (aka WPE) or attracting as many devices as possible to connect to perform MitM attacks.
+
+# Table of Contents
+* [Home](https://github.com/sensepost/hostapd-mana/wiki)
+* Setup
+  * [Hardware](https://github.com/sensepost/hostapd-mana/wiki/Hardware)
+  * [Installing](https://github.com/sensepost/hostapd-mana/wiki/Installing)
+* [Running](https://github.com/sensepost/hostapd-mana/wiki/Running)
+  * Configs
+    * [Simplest hostapd.conf](https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf)
+    * [Basic MANA Options](https://github.com/sensepost/hostapd-mana/wiki/Basic-Mana-Karma-Options)
+  * Networking
+  * MitM
+* Theory
+  * [Writings & Publications](https://github.com/sensepost/hostapd-mana/wiki/Writings-&-Publications)
+  * [MANA Attack Theory](https://github.com/sensepost/hostapd-mana/wiki/KARMA---MANA-Attack-Theory)
