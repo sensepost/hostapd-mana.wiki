@@ -36,7 +36,7 @@ track_sta_max_num=100
 track_sta_max_age=180
 ```
 
-This will write the data to a file called `hostapd.manaout` in the local directory (you can add a path). This file will include data in the format:
+This will write the data to a file called `hostapd.manaout` in the local directory (you can add a path, you should add a path). This file will include data in the format:
 `<MAC>, <SSID>, <Random MAC? 1, or if not 0>, <TAXONOMY>`
 
 The other two `track` options are required to enable taxonomy signatures. You can leave them out, but then you'll just get `<MAC>, <SSID>, <Random?>` in the outfile.
