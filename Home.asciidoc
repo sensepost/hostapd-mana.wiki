@@ -4,6 +4,6 @@ hostapd-mana is a featureful rogue wifi access point tool. It can be used for a 
 
 # Table of Contents
 * https://github.com/sensepost/hostapd-mana/wiki/Installing[Installing]
-* https://github.com/sensepost/hostapd-mana/wiki/Installing[Choosing Hardware]
+* https://github.com/sensepost/hostapd-mana/wiki/hardware[Choosing Hardware]
 * https://github.com/sensepost/hostapd-mana/wiki/Running[Running]
 * https://github.com/sensepost/hostapd-mana/wiki/Writings-&-Publications[Publications]
