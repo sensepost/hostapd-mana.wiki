@@ -28,7 +28,7 @@ Currently, WPE has been implemented for the following EAP modes:
 * EAP-MSCHAPv2
 * EAP-GTC ^*^
 
-^* Have been tested and confirmed to work. The others should work based on code reuse.^
+^*^ Have been tested and confirmed to work. The others should work based on code reuse.
 
 By default, this will write the credentials to stdout *only* in one of asleap, john the ripper, hashcat or plaintext formats. For example:
 ```
