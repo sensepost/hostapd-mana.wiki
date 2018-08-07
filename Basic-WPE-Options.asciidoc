@@ -63,8 +63,8 @@ Credentials will be written with their EAP mode on the left, then a *TAB* (for e
 [TTLS-MSCHAP ASLEAP user=test]  asleap -C 0c:82:5c:6c:11:c2:7c:f6 -R 25:42:3b:39:5b:c0:de:70:7e:af:88:3e:bc:c7:f1:2f:51:5d:1c:99:d0:7b:b8:f8
 [TTLS-MSCHAP JTR]       test:$NETNTLM$0c825c6c11c27cf6$25423b395bc0de707eaf883ebcc7f12f515d1c99d07bb8f8:::::::
 [TTLS-MSCHAP HASHCAT]   test::::25423b395bc0de707eaf883ebcc7f12f515d1c99d07bb8f8:0c825c6c11c27cf6
-[TTLS-CHAP JTR] test:$NETNTLM$3af2694165bb64b5$b744291125e72b7f138bd25bffcefa2b0000000000000000:::::::
-[TTLS-CHAP HASHCAT]     test::::b744291125e72b7f138bd25bffcefa2b0000000000000000:3af2694165bb64b5
+[TTLS-CHAP JTR user=test]     $chap$b7*c2e0f237f5c14a011f94cea57817ba2e*d2006e63307240ce9934b79b8ed2ffc3
+[TTLS-CHAP HASHCAT user=test] d2006e63307240ce9934b79b8ed2ffc3:c2e0f237f5c14a011f94cea57817ba2e:b7
 [TTLS-PAP]      test:password
 [MD5 JTR user=test]     $chap$b7*c2e0f237f5c14a011f94cea57817ba2e*d2006e63307240ce9934b79b8ed2ffc3
 [MD5 HASHCAT user=test] d2006e63307240ce9934b79b8ed2ffc3:c2e0f237f5c14a011f94cea57817ba2e:b7
