@@ -39,8 +39,6 @@ MANA EAP EAP-MSCHAPV2 JTR | test:$NETNTLM$d3d92d4a5c616ae9$c65d904a787cca767b645
 MANA EAP EAP-MSCHAPV2 HASHCAT | test::::c65d904a787cca767b6451db10401039dce561214b27433d:d3d92d4a5c616ae9
 ```
 
-This is a fake example, as you wouldn't see PAP, CHAP, MSCHAP and MSCHAPv2 credentials from the same connection. It is merely showing the variety of output you could expect.
-
 == Logging credentials
 
 WARNING: If you don't provide this option, you'll have to pull credentials from your scroll back buffer, which isn't fun.
@@ -69,6 +67,11 @@ Credentials will be written with their EAP mode on the left, then a *TAB* (for e
 [MD5 JTR user=test]     $chap$b7*c2e0f237f5c14a011f94cea57817ba2e*d2006e63307240ce9934b79b8ed2ffc3
 [MD5 HASHCAT user=test] d2006e63307240ce9934b79b8ed2ffc3:c2e0f237f5c14a011f94cea57817ba2e:b7
 [GTC]   test:password
+```
+
+If you want the hashes cleanly, because it's tab separated, you could do something like:
+```
+grep HASHCAT <file>|cut -f2
 ```
 
 == EAP Success
