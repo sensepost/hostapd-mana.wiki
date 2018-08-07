@@ -13,6 +13,7 @@ wpe_mode=1
 ```
 
 Currently, WPE has been implemented for the following EAP modes:
+
 * EAP-PEAP/MSCHAPv2 (both PEAPv0 and PEAPv1) ^*^
 * EAP-PEAP/GTC (both PEAPv0 and PEAPv1) ^*^
 * EAP-PEAP/MD5 (both PEAPv0 and PEAPv1)
