@@ -3,7 +3,7 @@
 
 This assumes a basic understanding of hostapd.conf files. If you don't have that, please read https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf[simplest hostapd.conf].
 
-By default, hostapd-mana will act like vanilla hostapd as much as possible. Here, we'll look at how to enable https://github.com/sensepost/hostapd-mana/wiki/KARMA---MANA-Attack-Theory[mana (aka karma) attacks].
+By default, hostapd-mana will act like vanilla hostapd as much as possible. Here, we'll look at how to enable https://github.com/sensepost/hostapd-mana/wiki/KARMA---MANA-Attack-Theory[mana (aka karma) attacks]. You can read about the theory behind them https://github.com/sensepost/hostapd-mana/wiki/KARMA---MANA-Attack-Theory[here].
 
 == KARMA / MANA
 
