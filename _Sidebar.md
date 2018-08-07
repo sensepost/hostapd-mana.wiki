@@ -7,6 +7,7 @@
     * [Simplest hostapd.conf](https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf)
     * [Basic MANA Options](https://github.com/sensepost/hostapd-mana/wiki/Basic-Mana-Karma-Options)
     * [Proportionality Options](https://github.com/sensepost/hostapd-mana/wiki/Proportionality-Options)
+    * [Basic WPE Options](https://github.com/sensepost/hostapd-mana/wiki/Basic-WPE-Options)
   * Networking
   * MitM
 * Theory
