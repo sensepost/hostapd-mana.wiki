@@ -13,6 +13,7 @@ hostapd-mana is a featureful rogue wifi access point tool. It can be used for a 
     * [Basic MANA Options](https://github.com/sensepost/hostapd-mana/wiki/Basic-Mana-Karma-Options)
     * [Proportionality Options](https://github.com/sensepost/hostapd-mana/wiki/Proportionality-Options)
     * [MANA EAP Options (aka WPE)](https://github.com/sensepost/hostapd-mana/wiki/MANA-EAP-Options-(aka-WPE))
+    * [Creating PSK or EAP Networks](https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks)
   * Networking
   * MitM
 * Theory
