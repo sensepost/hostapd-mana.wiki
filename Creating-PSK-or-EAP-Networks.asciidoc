@@ -1,0 +1,60 @@
+= Creating PSK or EAP Networks
+:toc:
+
+This assumes a basic understanding of hostapd.conf files. If you don't have that, please read https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf[simplest hostapd.conf].
+
+Clients will not automatically connect to a network, even if the name matches one they are looking for, if the security configuration of that network does not match what they are expecting (i.e WPA-MGT/EAP or WPA/2-PSK). Additionally, impersonating secure networks can allow the interception of crackable credentials from the clients.
+
+== WPA/2 Pre-shared Key (PSK) Networks
+
+Creating PSK networks is as simple as adding the following lines to the wlan's config:
+```
+bss=wlan0
+ssid=PSKNet
+wpa=3
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP CCMP
+wpa_passphrase=ASecurePassword
+auth_algs=3
+```
+This will create a permissive PSK network called "PSKNet" that can do WPA1 and WPA2. The password (aka the key) is "ASecurePassword".
+
+== EAP Networks
+
+Creating an EAP network is slightly more complicated due to the additional options it required, the simplest EAP configuration could look like:
+```
+bss=wlan0
+ssid=EAPNet
+wpa=3
+wpa_key_mgmt=WPA-EAP
+wpa_pairwise=TKIP CCMP
+auth_algs=3
+
+ieee8021x=1
+eapol_key_index_workaround=0
+eap_server=1
+eap_user_file=hostapd.eap_user
+ca_cert=ca.pem
+server_cert=server.pem
+private_key=server.key
+private_key_passwd=password
+dh_file=dhparam.pem
+```
+
+You'll notice, several files are required. These can be named what you like, I've merely used examples, and would ideally have absolute paths:
+
+* ca.pem, server.pem, server.key - These are certificates in PEM format. Generating or purchasing certificates are beyond the scope of this wiki.
+* hostapd.eap_user - This is the RADIUS server's authentication configuration, detailed below.
+* dhparam.pem - These are the Diffie Helman parameters. They can be generated with ```openssl dhparam 2048 > dhparam.pem```
+
+=== eap_user_file
+
+The format of this file can be quite complicated. Given our primary purpose is to allow any user to connect, we can use a simple permissive configuration:
+```
+*		PEAP,TTLS,TLS,MD5,GTC
+"t"     	TTLS-MSCHAPV2,MSCHAPV2,MD5,GTC,TTLS-PAP,TTLS-CHAP,TTLS-MSCHAP  "1234test"  [2]
+```
+
+The top line handles "outer authentication" or in the case of non-tunneled EAP modes, the only authentications. The bottom line handles inner EAP modes. In the inner EAP mode, we assume a username of "t" because MANA and hostapd-wpe will translate the incoming username to "t" so that it always matches. Inner auth is indicated by the [2] at the end.
+
+There are other EAP modes, but these are the ones for which MANA has implemented credential capture.
