@@ -7,7 +7,8 @@
   * [Basic MANA Options](https://github.com/sensepost/hostapd-mana/wiki/Basic-Mana-Karma-Options)
   * [Proportionality Options](https://github.com/sensepost/hostapd-mana/wiki/Proportionality-Options)
   * [MANA EAP Options (aka WPE)](https://github.com/sensepost/hostapd-mana/wiki/MANA-EAP-Options-(aka-WPE))
-  * [Creating PSK or EAP Networks](https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks)
+  * [PSK or EAP Networks](https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks)
+  * [Multiple Simultaneous Networks](https://github.com/sensepost/hostapd-mana/wiki/Multiple-Networks)
 * Theory
   * [Writings & Publications](https://github.com/sensepost/hostapd-mana/wiki/Writings-&-Publications)
   * [MANA Attack Theory](https://github.com/sensepost/hostapd-mana/wiki/KARMA---MANA-Attack-Theory)
