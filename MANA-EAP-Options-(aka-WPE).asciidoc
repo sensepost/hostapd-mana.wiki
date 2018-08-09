@@ -1,4 +1,4 @@
-= Basic EAP Options (aka WPE)
+= MANA EAP Options (aka WPE)
 :toc:
 
 This assumes a basic understanding of hostapd.conf files. If you don't have that, please read https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf[simplest hostapd.conf].
