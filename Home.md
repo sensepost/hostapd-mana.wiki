@@ -8,14 +8,11 @@ hostapd-mana is a featureful rogue wifi access point tool. It can be used for a 
   * [Hardware](https://github.com/sensepost/hostapd-mana/wiki/Hardware)
   * [Installing](https://github.com/sensepost/hostapd-mana/wiki/Installing)
 * [Running](https://github.com/sensepost/hostapd-mana/wiki/Running)
-  * Configs
-    * [Simplest hostapd.conf](https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf)
-    * [Basic MANA Options](https://github.com/sensepost/hostapd-mana/wiki/Basic-Mana-Karma-Options)
-    * [Proportionality Options](https://github.com/sensepost/hostapd-mana/wiki/Proportionality-Options)
-    * [MANA EAP Options (aka WPE)](https://github.com/sensepost/hostapd-mana/wiki/MANA-EAP-Options-(aka-WPE))
-    * [Creating PSK or EAP Networks](https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks)
-  * Networking
-  * MitM
+  * [Simplest hostapd.conf](https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf)
+  * [Basic MANA Options](https://github.com/sensepost/hostapd-mana/wiki/Basic-Mana-Karma-Options)
+  * [Proportionality Options](https://github.com/sensepost/hostapd-mana/wiki/Proportionality-Options)
+  * [MANA EAP Options (aka WPE)](https://github.com/sensepost/hostapd-mana/wiki/MANA-EAP-Options-(aka-WPE))
+  * [Creating PSK or EAP Networks](https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks)
 * Theory
   * [Writings & Publications](https://github.com/sensepost/hostapd-mana/wiki/Writings-&-Publications)
   * [MANA Attack Theory](https://github.com/sensepost/hostapd-mana/wiki/KARMA---MANA-Attack-Theory)
