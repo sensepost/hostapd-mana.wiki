@@ -1,4 +1,4 @@
-= Basic WPE Options
+= Basic EAP Options (aka WPE)
 :toc:
 
 This assumes a basic understanding of hostapd.conf files. If you don't have that, please read https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf[simplest hostapd.conf].
@@ -76,7 +76,7 @@ grep HASHCAT <file>|cut -f2
 
 == EAP Success
 
-Certain clients or EAP modes are not robust against a rogue access point, and it's possible to just return an EAP success message to the client, and have things connect. Some modes, like MSCHAPv2 are supposed to prevent this, as the RADIUS server need to prove knowledge of the password to the client, but notable iOS & macOS won't perform this validation.
+Certain clients or EAP modes are not robust against rogue access points, and it's possible to just return an EAP success message to the client, and have it connect. Some modes, like MSCHAPv2 are supposed to prevent this, as the RADIUS server needs to prove knowledge of the password to the client. Notably iOS & macOS won't perform this validation.
 
 To enable sending EAP success messages, us the following config option:
 ```
