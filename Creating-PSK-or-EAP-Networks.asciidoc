@@ -9,22 +9,31 @@ Clients will not automatically connect to a network, even if the name matches on
 
 Creating PSK networks is as simple as adding the following lines to the wlan's config:
 ```
-interface=wlan0
-ssid=PSKNet
 wpa=3
 wpa_key_mgmt=WPA-PSK
 wpa_pairwise=TKIP CCMP
 wpa_passphrase=ASecurePassword
 auth_algs=3
 ```
-This will create a permissive PSK network called "PSKNet" that can do WPA1 and WPA2. The password (aka the key) is "ASecurePassword".
+This will create a permissive PSK network that can do WPA1 and WPA2. The password (aka the key) is "ASecurePassword".
+
+A full simple config for the above setup based on the https://github.com/sensepost/hostapd-mana/wiki/Simplest-hostapd.conf[simplest hostapd.conf] would look like:
+```
+interface=wlan0
+ssid=PSKNet
+channel=6
+hw_mode=g
+wpa=3
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP CCMP
+wpa_passphrase=ASecurePassword
+auth_algs=3
+```
 
 == EAP Networks
 
 Creating an EAP network is slightly more complicated due to the additional options it required, the simplest EAP configuration could look like:
 ```
-interface=wlan0
-ssid=EAPNet
 wpa=3
 wpa_key_mgmt=WPA-EAP
 wpa_pairwise=TKIP CCMP
