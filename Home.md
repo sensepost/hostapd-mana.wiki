@@ -17,3 +17,4 @@ hostapd-mana is a featureful rogue wifi access point tool. It can be used for a 
 * Theory
   * [Writings & Publications](https://github.com/sensepost/hostapd-mana/wiki/Writings-&-Publications)
   * [MANA Attack Theory](https://github.com/sensepost/hostapd-mana/wiki/KARMA---MANA-Attack-Theory)
+  * [EAP/WPE Attack Theory](https://github.com/sensepost/hostapd-mana/wiki/EAP-WPE-Attack-Theory)
