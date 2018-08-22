@@ -9,7 +9,7 @@ Certain forms of 802.1X (aka EAP) are vulnerable to interception of the credenti
 
 You can enable WPE mode, which will intercept various EAP credentials, with the following config options:
 ```
-wpe_mode=1
+mana_wpe=1
 ```
 
 Currently, WPE has been implemented for the following EAP modes:
