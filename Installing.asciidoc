@@ -31,7 +31,7 @@ Historically, these binaries are updated very infrequently, and I usually don't 
 
 == Compiling from Source
 
-Compiling hostapd-mana has the exact same prerequisites as compiling the ttps://w1.fi/hostapd/[normal hostapd] source and consists of the following high level steps:
+Compiling hostapd-mana has the exact same prerequisites as compiling the https://w1.fi/hostapd/[normal hostapd] source and consists of the following high level steps:
 
 * Grab the source
 * Install the build toolchain, ssl (libssl) and netlink (libnl) dependencies
