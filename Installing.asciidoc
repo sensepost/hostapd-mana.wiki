@@ -20,7 +20,7 @@ These binaries are updated less often, but have fewer bugs.
 === Distribution Packages
 
 hostapd-mana is currently distributed in Kali Linux via the mana-toolkit package. The command:
-`apt-get mana-toolkit`
+`apt-get install mana-toolkit`
 Will grab it for you. Kali insisted on putting things in weird places, so the resulting two hostapd-mana binaries will be in:
 ```
 /usr/lib/mana-toolkit/hostapd
