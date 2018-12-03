@@ -46,15 +46,24 @@ eap_user_file=hostapd.eap_user
 ca_cert=ca.pem
 server_cert=server.pem
 private_key=server.key
-private_key_passwd=password
+private_key_passwd=
 dh_file=dhparam.pem
 ```
 
-You'll notice, several files are required. These can be named what you like, I've merely used examples, and would ideally have absolute paths:
+You'll notice, several files are required and the key isn't encrypted (hence a blank passwd). These can be named what you like, I've merely used examples, and would ideally have absolute paths. You only need to do this setup once:
 
-* ca.pem, server.pem, server.key - These are certificates in PEM format. Generating or purchasing certificates are beyond the scope of this wiki.
+* ca.pem, server.pem, server.key - These are certificates in PEM format. You can generating or purchase these. The following openssl commands will do it for you too:
+```
+openssl genrsa -out server.key 2048
+openssl req -new -sha256 -key server.key -out csr.csr
+openssl req -x509 -sha256 -days 365 -key server.key -in csr.csr -out server.pem
+ln -s server.pem ca.pem
+```
 * hostapd.eap_user - This is the RADIUS server's authentication configuration, detailed below.
-* dhparam.pem - These are the Diffie Helman parameters. They can be generated with ```openssl dhparam 2048 > dhparam.pem```
+* dhparam.pem - These are the Diffie Helman parameters. They can be generated with
+```
+openssl dhparam 2048 > dhparam.pem
+```
 
 === eap_user_file
 
