@@ -1,0 +1,33 @@
+= MANA WPA/2 Options (handshakes)
+:toc:
+
+Pre-shared key networks can have the password cracked if you capture enough of the WPA/2 4-way handshake. Typically, this is done by watching stations connect to the actual target network, and capturing the handshake that way. However, it's possible to create a rogue AP of the same name as the target, and capture the first two messages of the handshake the client sends when attempting to connect to it. You won't see the next two messages, as the AP and station don't have the same key configured (since we don't know it), but it's enough to crack it.
+
+This isn't new, https://www.aircrack-ng.org/doku.php?id=airbase-ng#wpa_handshake_capture[airbase-ng] documented it years ago. Now you can do it all in one tool without needing monitor mode captures, multiple devices, and messy format conversions.
+
+== Capture handshakes
+
+mana can capture these handshakes and write them to a file, ready to be cracked. You can enable this with the following config option:
+```
+mana_wpaout=hostapd.hccapx
+```
+
+This will append handshakes to the file `hostapd.hccapx` in hashcat's hccapx format (-m2500).
+
+== Cracking handshakes
+
+hashcat documents how to crack these handshakes https://hashcat.net/wiki/doku.php?id=cracking_wpawpa2#preparation[here].
+
+== Cracking optimisations
+
+The handshake was designed to be hard to crack in this way, so don't expect it to happen quickly. I usually recommend trying to find the key another way, since a shared secret is usually a bad secret (call the helpdesk and ask?).
+
+There will be multiple handshakes in one file, if they're all for the same network, it will only slow you down trying to crack all of them, rather extract one. They start with the text HCPX, so you can do something like this to put them in individual files:
+```
+awk 'BEGIN { RS="HCPX"; i=0 } { if (i > 0) print "HCPX"$0 > i".hccapx"; i++ }' hostapd.hccapx
+```
+Which will create numbered files, like `1.hccapx 2.hccapx` etc.
+
+== WARNING
+
+Since we are using a rogue AP, if a client tries to associate using the wrong password, we won't know, because we never see the real AP acknowledge it. So you may successfully crack a password, but it won't work. This can be because the client is using an old password, or because a user tried to manually associate and typed in a password they fat fingered. Protip to WIPS vendors, spam bad handshakes at rogue APs and you'll tie up their cracking cycles :)
