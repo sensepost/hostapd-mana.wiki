@@ -30,6 +30,8 @@ wpa_passphrase=ASecurePassword
 auth_algs=3
 ```
 
+After this, you may want to read https://github.com/sensepost/hostapd-mana/wiki/MANA-WPA-2-Options-(handshakes)[MANA WPA-2 Options (handshakes)] on how to capture handshakes for cracking.
+
 == EAP Networks
 
 Creating an EAP network is slightly more complicated due to the additional options it required, the simplest EAP configuration could look like:
@@ -76,3 +78,5 @@ The format of this file can be quite complicated. Given our primary purpose is t
 The top line handles "outer authentication" or in the case of non-tunneled EAP modes, the only authentications. The bottom line handles inner EAP modes. In the inner EAP mode, we assume a username of "t" because MANA and hostapd-wpe will translate the incoming username to "t" so that it always matches. Inner auth is indicated by the [2] at the end.
 
 There are other EAP modes, but these are the ones for which MANA has implemented credential capture.
+
+After this you will probably want to read https://github.com/sensepost/hostapd-mana/wiki/MANA-EAP-Options-(aka-WPE)[MANA EAP Options (aka WPE)] on how to capture EAP passwords for cracking.
