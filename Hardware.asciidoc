@@ -26,6 +26,7 @@ Ubuntu has https://help.ubuntu.com/community/WifiDocs/MasterMode#Test_an_adapter
 
 Three cards that have been confirmed to work:
 
+* Panda PAU08 https://www.amazon.com/Panda-Wireless-PAU09-Adapter-Antennas/dp/B01LY35HGO[amazon.com link]
 * Ubiquiti SR-71 (not made anymore, chipset AR9170, driver http://wireless.kernel.org/en/users/Drivers/carl9170[carl9170]) 
 * "Old" Alfa Black AWUS036NHA (chipset Atheros AR9271, http://store.rokland.com/products/alfa-awus036nha-802-11n-wireless-n-usb-wi-fi-adapter-2-watt[buy one]). This is still my faithful fall back.
 * TP-Link TL-WN722N (chipset Atheros AR9271)
