@@ -14,7 +14,7 @@ mana_wpaout=hostapd.hccapx
 
 This will append handshakes to the file `hostapd.hccapx` in hashcat's hccapx format (-m2500).
 
-*UPDATE:* Hashcat's 2500 mode is https://hashcat.net/forum/thread-10253.html[deprecated] along with the hccapx format, you can use https://gist.github.com/sleshep/eba782703d3be4d95ba14765705f647d[this script] to concert it to the new 22000 mode format.
+*UPDATE:* Hashcat's 2500 mode is https://hashcat.net/forum/thread-10253.html[deprecated] along with the hccapx format, you can use https://gist.github.com/sleshep/eba782703d3be4d95ba14765705f647d[this script] to convert it to the new 22000 mode format.
 
 WARNING: At the moment, this only works if *mana mode is disabled* because when mana is enabled we can't be sure what SSID was being connected to. You can usually work this out from context (you'd see a device probe for `foo` then attempt to associate) but I haven't implemented it in code yet. Contributors always welcome ...
 
