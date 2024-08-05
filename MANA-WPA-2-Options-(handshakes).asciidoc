@@ -7,14 +7,25 @@ This isn't new, https://www.aircrack-ng.org/doku.php?id=airbase-ng#wpa_handshake
 
 == Capture handshakes
 
-mana can capture these handshakes and write them to a file, ready to be cracked. You can enable this with the following config option:
+mana will output captured handshakes to the terminal like this:
+
 ```
-mana_wpaout=hostapd.hccapx
+MANA: Captured a WPA/2 handshake from: 22:5e:dc:49:b7:aa
+MANA WPA2 HASHCAT | WPA*02*024022795224bffca545276c3762686f*6466b38ec3fc*225edc49b7aa*54502d4c494e4b5f484153484341545f54455354*10e3be3b005a629e89de088d6a2fdc489db83ad4764f2d186b9cde15446e972e*0103007502010a0000000000000000000148ce2ccba9c1fda130ff2fbbfb4fd3b063d1a93920b0f7df54a5cbf787b16171000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001630140100000fac040100000fac040100000fac028000*00
 ```
 
-This will append handshakes to the file `hostapd.hccapx` in hashcat's hccapx format (-m2500).
+mana can write them to a file, ready to be cracked. You can enable this with the following config option:
+```
+mana_wpaout=wpa.creds
+```
 
-*UPDATE:* Hashcat's 2500 mode is https://hashcat.net/forum/thread-10253.html[deprecated] along with the hccapx format, you can use https://gist.github.com/sleshep/eba782703d3be4d95ba14765705f647d[this script] to convert it to the new 22000 mode format.
+This will append handshakes to the file `wpa.creds` in hashcat's WPA-PBKDF2-PMKID+EAPOL format (-m22000) like this:
+
+```
+[WPA2-EAPOL HASHCAT]    WPA*02*024022795224bffca545276c3762686f*6466b38ec3fc*225edc49b7aa*54502d4c494e4b5f484153484341545f54455354*10e3be3b005a629e89de088d6a2fdc489db83ad4764f2d186b9cde15446e972e*0103007502010a0000000000000000000148ce2ccba9c1fda130ff2fbbfb4fd3b063d1a93920b0f7df54a5cbf787b16171000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001630140100000fac040100000fac040100000fac028000*00
+```
+
+Previously, this would use Hashcat's mode 2500 hccapx binary format, but this mode was https://hashcat.net/forum/thread-10253.html[deprecated] along with the hccapx format.
 
 WARNING: At the moment, this only works if *mana mode is disabled* because when mana is enabled we can't be sure what SSID was being connected to. You can usually work this out from context (you'd see a device probe for `foo` then attempt to associate) but I haven't implemented it in code yet. Contributors always welcome ...
 
@@ -26,11 +37,7 @@ hashcat documents how to crack these handshakes https://hashcat.net/wiki/doku.ph
 
 The handshake was designed to be hard to crack in this way, so don't expect it to happen quickly. I usually recommend trying to find the key another way, since a shared secret is usually a bad secret (call the helpdesk and ask?).
 
-There will be multiple handshakes in one file, if they're all for the same network, it will only slow you down trying to crack all of them, rather extract one. They start with the text HCPX, so you can do something like this to put them in individual files:
-```
-awk 'BEGIN { RS="HCPX"; i=0 } { if (i > 0) print "HCPX"$0 > i".hccapx"; i++ }' hostapd.hccapx
-```
-Which will create numbered files, like `1.hccapx 2.hccapx` etc.
+The `mana_wpaout` file has a header on purpose, so you don't send multiple handshakes for the same network and consume expensive cracking time. Make sure to extract the right handshakes to crack.
 
 == WARNING
 
