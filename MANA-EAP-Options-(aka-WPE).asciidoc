@@ -91,3 +91,23 @@ You can enable this mode with the config option:
 ```
 mana_eaptls=1
 ```
+
+== Cracking
+
+Traditional MSCHAP/MSCHAPv2/PEAP exchanges are most popularly cracked with hashcat mode 5500.
+
+However, one can also more efficiently* lookup weak hashes using tools like https://github.com/sensepost/assless-chaps[assless-chaps] or services like https://crack.sh[crack.sh]. Once the `nthash` is recovered, it can be used to connect to the network with a `wpa_supplicant` config like this:
+
+```
+network={
+   ssid="<essid>"
+   key_mgmt=WPA-EAP
+   eap=PEAP
+   identity="<username>"
+   password="hash:<nthash>"
+   phase1="peaplabel=0"
+   phase2="auth=MSCHAPV2"
+}
+```
+
+* https://github.com/sensepost/assless-chaps[assless-chaps] typically takes a few seconds even when going through 30+ GB databases of hashes. But loses the sort of mutation you get with hashcat. I'd recommend trying assless first, then moving to hashcat.
