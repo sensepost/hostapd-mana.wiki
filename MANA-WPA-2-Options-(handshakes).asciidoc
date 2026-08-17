@@ -27,7 +27,9 @@ This will append handshakes to the file `wpa.creds` in hashcat's WPA-PBKDF2-PMKI
 
 Previously, this would use Hashcat's mode 2500 hccapx binary format, but this mode was https://hashcat.net/forum/thread-10253.html[deprecated] along with the hccapx format.
 
-WARNING: At the moment, this only works if *mana mode is disabled* because when mana is enabled we can't be sure what SSID was being connected to. You can usually work this out from context (you'd see a device probe for `foo` then attempt to associate) but I haven't implemented it in code yet. Contributors always welcome ...
+== Unseen SSID support
+
+If you run this along with MANA mode, or loud mode, it will capture handshakes for those previously unseen SSIDs. Previously, this wasn't allowed, but has been enabled since.
 
 == Cracking handshakes
 
